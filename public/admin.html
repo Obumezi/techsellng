@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSell NG — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f2ec;
+    --accent: #e84c1e;
+    --muted: #6b6b6b;
+    --border: #d8d4cc;
+    --success: #22c55e;
+    --danger: #ef4444;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .metric {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .metric-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+  }
+
+  .metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab {
+    padding: 12px 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+
+  .tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab:hover { color: var(--ink); }
+
+  .tab-content {
+    display: none;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  th {
+    background: var(--paper);
+    padding: 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover {
+    background: #fafaf8;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  .status.open {
+    background: #dbeafe;
+    color: #0c4a6e;
+  }
+
+  .status.quoted {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .status.paid {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .status.pending {
+    background: #fed7aa;
+    color: #92400e;
+  }
+
+  .btn {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn:hover { background: var(--accent); }
+
+  .btn-small {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+  }
+
+  /* ── Conversation modal ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 13, 13, 0.55);
+    z-index: 1000;
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 580px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+    animation: modalIn 0.2s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-head {
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .modal-contact {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.7;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--muted);
+    padding: 2px 6px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .modal-close:hover { color: var(--ink); background: var(--paper); }
+
+  .modal-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+  }
+
+  .modal-section-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .chat-line { display: flex; flex-direction: column; max-width: 80%; }
+  .chat-line.user { align-self: flex-end; align-items: flex-end; }
+  .chat-line.ai { align-self: flex-start; align-items: flex-start; }
+
+  .chat-role {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0 6px 3px;
+  }
+
+  .chat-bubble {
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .chat-line.user .chat-bubble {
+    background: var(--ink);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .chat-line.ai .chat-bubble {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+  }
+
+  @media (max-width: 1024px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .metrics { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>TechSell NG Admin</h1>
+    <a href="/" style="text-decoration: none; color: var(--muted); font-size: 14px;">← Back to site</a>
+  </header>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-val" id="totalRevenue">₦0</div>
+      <div class="metric-label">Total Revenue</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val" id="paidRevenue">₦0</div>
+      <div class="metric-label">Paid Revenue</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val" id="saleCount">0</div>
+      <div class="metric-label">Total Sales</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val" id="paidCount">0</div>
+      <div class="metric-label">Paid Sales</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('conversations')">Conversations</button>
+    <button class="tab" onclick="switchTab('sales')">Sales & Revenue</button>
+  </div>
+
+  <div id="conversations" class="tab-content active">
+    <table>
+      <thead>
+        <tr>
+          <th>Customer Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Product Interest</th>
+          <th>Budget</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="conversationsList"></tbody>
+    </table>
+    <div class="empty" id="conversationsEmpty" style="display: none;">No conversations yet</div>
+  </div>
+
+  <div id="sales" class="tab-content">
+    <table>
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Unit Price</th>
+          <th>Total</th>
+          <th>Payment Status</th>
+          <th>Created</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="salesList"></tbody>
+    </table>
+    <div class="empty" id="salesEmpty" style="display: none;">No sales yet</div>
+  </div>
+
+  <div id="conversationModal" class="modal-overlay" onclick="handleOverlayClick(event)">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="detailName"></div>
+          <div class="modal-contact" id="detailContact"></div>
+        </div>
+        <button class="modal-close" onclick="closeDetail()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section-label">Conversation History</div>
+        <div class="chat-log" id="detailMessages"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let conversationsData = [];
+  let salesData = [];
+
+  async function loadData() {
+    // Load conversations
+    const convRes = await fetch('/api/admin/conversations');
+    conversationsData = await convRes.json();
+    renderConversations();
+
+    // Load sales
+    const salesRes = await fetch('/api/admin/sales');
+    const sales = await salesRes.json();
+    salesData = sales.sales || [];
+
+    // Update metrics
+    document.getElementById('totalRevenue').textContent = `₦${(sales.totalRevenue || 0).toLocaleString()}`;
+    document.getElementById('paidRevenue').textContent = `₦${(sales.paidRevenue || 0).toLocaleString()}`;
+    document.getElementById('saleCount').textContent = sales.saleCount || 0;
+    document.getElementById('paidCount').textContent = sales.paidCount || 0;
+
+    renderSales();
+  }
+
+  function renderConversations() {
+    const tbody = document.getElementById('conversationsList');
+    const empty = document.getElementById('conversationsEmpty');
+
+    if (conversationsData.length === 0) {
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+
+    empty.style.display = 'none';
+    tbody.innerHTML = conversationsData.map(conv => `
+      <tr>
+        <td>${conv.customerName || '—'}</td>
+        <td>${conv.customerEmail || '—'}</td>
+        <td>${conv.customerPhone || '—'}</td>
+        <td>${conv.productInterest || '—'}</td>
+        <td>${conv.budget || '—'}</td>
+        <td><span class="status ${conv.status}">${conv.status}</span></td>
+        <td>${new Date(conv.createdAt).toLocaleDateString()}</td>
+        <td><button class="btn btn-small" onclick="viewDetail(${conv.id})">View</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function renderSales() {
+    const tbody = document.getElementById('salesList');
+    const empty = document.getElementById('salesEmpty');
+
+    if (salesData.length === 0) {
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+
+    empty.style.display = 'none';
+    tbody.innerHTML = salesData.map(sale => `
+      <tr>
+        <td>${sale.customerName}</td>
+        <td>${sale.product}</td>
+        <td>${sale.quantity}</td>
+        <td>₦${sale.unitPrice.toLocaleString()}</td>
+        <td><strong>₦${sale.totalPrice.toLocaleString()}</strong></td>
+        <td><span class="status ${sale.paymentStatus}">${sale.paymentStatus}</span></td>
+        <td>${new Date(sale.createdAt).toLocaleDateString()}</td>
+        <td>
+          ${sale.paymentStatus === 'pending' ? 
+            `<button class="btn btn-small" onclick="markPaid(${sale.id})">Mark Paid</button>` : 
+            '✓'}
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  async function viewDetail(id) {
+    const res = await fetch(`/api/admin/conversation/${id}`);
+    const conv = await res.json();
+
+    document.getElementById('detailName').textContent = conv.customerName || 'No name provided';
+
+    const contactBits = [];
+    if (conv.customerEmail) contactBits.push(`✉ ${escapeHtml(conv.customerEmail)}`);
+    if (conv.customerPhone) contactBits.push(`☎ ${escapeHtml(conv.customerPhone)}`);
+    if (conv.customerAddress) contactBits.push(`📍 ${escapeHtml(conv.customerAddress)}`);
+    document.getElementById('detailContact').innerHTML =
+      contactBits.length ? contactBits.join('<br>') : 'No contact details captured yet';
+
+    const messages = Array.isArray(conv.messages) ? conv.messages : [];
+    document.getElementById('detailMessages').innerHTML = messages.length
+      ? messages.map(msg => `
+          <div class="chat-line ${msg.role === 'user' ? 'user' : 'ai'}">
+            <div class="chat-role">${msg.role === 'user' ? 'Customer' : 'Zara'}</div>
+            <div class="chat-bubble">${escapeHtml(msg.content)}</div>
+          </div>
+        `).join('')
+      : '<div class="empty">No messages recorded</div>';
+
+    document.getElementById('conversationModal').classList.add('active');
+  }
+
+  function closeDetail() {
+    document.getElementById('conversationModal').classList.remove('active');
+  }
+
+  function handleOverlayClick(event) {
+    // Close only when the dark backdrop itself is clicked, not the modal card.
+    if (event.target.id === 'conversationModal') closeDetail();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDetail();
+  });
+
+  async function markPaid(id) {
+    await fetch(`/api/admin/sale/${id}/mark-paid`, { method: 'POST' });
+    loadData();
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+    event.target.classList.add('active');
+    document.getElementById(tab).classList.add('active');
+  }
+
+  window.addEventListener('load', () => {
+    loadData();
+    setInterval(loadData, 5000); // Refresh every 5 seconds
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSell NG — Smart Tech for Lagos Businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f2ec;
+    --accent: #e84c1e;
+    --accent2: #1a5cff;
+    --muted: #6b6b6b;
+    --border: #d8d4cc;
+    --success: #22c55e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--border);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.7; }
+  }
+
+  nav { display: flex; gap: 32px; }
+  nav a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--ink); }
+
+  .header-cta {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .header-cta:hover { background: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    height: calc(100vh - 73px);
+    max-height: 900px;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 80px 60px 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+
+  .hero-tag-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 40px;
+  }
+
+  .btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── CHAT PANEL ── */
+  .hero-right {
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .chat-header {
+    padding: 20px 28px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .agent-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .agent-name { font-size: 15px; font-weight: 500; }
+  .agent-status { font-size: 12px; color: var(--success); display: flex; align-items: center; gap: 4px; }
+  .status-dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; }
+
+  .chat-messages {
+    flex: 1;
+    min-height: 0; /* allow the flex child to shrink so it scrolls instead of overflowing */
+    overflow-y: auto;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 82%;
+    animation: slideUp 0.25s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.user { align-self: flex-end; }
+  .msg.ai { align-self: flex-start; }
+
+  .bubble {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.55;
+    word-break: break-word;
+  }
+
+  .msg.user .bubble {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .msg.ai .bubble {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+
+  .chat-input-area {
+    padding: 16px 20px;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+  }
+
+  .chat-input {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 11px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    background: var(--paper);
+    max-height: 120px;
+  }
+
+  .chat-input:focus { border-color: var(--ink); }
+
+  .send-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+
+  .send-btn:hover { background: var(--accent); }
+  .send-btn svg { width: 18px; height: 18px; fill: #fff; }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 80px 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .services h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 48px;
+    max-width: 480px;
+    line-height: 1.1;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: #fff;
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+
+  .service-card:hover { background: var(--ink); color: #fff; }
+  .service-card:hover .service-desc { color: #999; }
+
+  .service-num {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 40px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 16px 20px; }
+    nav { display: none; }
+    .hero { grid-template-columns: 1fr; max-height: unset; }
+    .hero-left { padding: 40px 20px 32px; border-right: none; border-bottom: 1px solid var(--border); }
+    .hero-right { height: 520px; }
+    .services { padding: 48px 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-dot"></span>
+    TechSell<span style="color:var(--accent)">NG</span>
+  </div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="header-cta" onclick="focusChat()">Chat with Zara</button>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      AI Sales Agent — Online Now
+    </div>
+    <h1>Tech that<br>works for<br><em>your</em> business</h1>
+    <p class="hero-sub">Laptops, desktops, and full office setups for Lagos businesses. Tell Zara what you need — get a quote in under 2 minutes.</p>
+    <div>
+      <button class="btn" onclick="focusChat()">Chat with Zara</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">48h</div>
+        <div class="stat-label">Delivery in Lagos</div>
+      </div>
+      <div>
+        <div class="stat-val">3mo</div>
+        <div class="stat-label">Warranty</div>
+      </div>
+      <div>
+        <div class="stat-val">₦150k</div>
+        <div class="stat-label">Starting price</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="chat-header">
+      <div class="agent-avatar">Z</div>
+      <div style="flex:1">
+        <div class="agent-name">Zara — TechSell NG</div>
+        <div class="agent-status"><span class="status-dot"></span> Online · Instant replies</div>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="chat-input-area">
+      <input
+        class="chat-input"
+        id="chatInput"
+        placeholder="Ask about laptops, desktops, office setup..."
+        onkeydown="handleKey(event)"
+      />
+      <button class="send-btn" onclick="sendMessage()">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2>Everything your business needs to run on great tech</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Laptop & Desktop Sales</div>
+      <div class="service-desc">Trusted brands — Dell, HP, Lenovo, Apple. Budget to premium. We match the right device to your exact needs.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Office Setup</div>
+      <div class="service-desc">Full workstation builds for your team. Supply, delivery, and configuration — from 2 desks to 50.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">IT Support</div>
+      <div class="service-desc">Monthly retainer or one-off consultation. Smart tech decisions without overspending.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2025 TechSell NG · Lagos, Nigeria</div>
+  <div>hello@techsellng.com · 0800-TECHSELL</div>
+</footer>
+
+<script>
+  let sessionId = null;
+  let isTyping = false;
+
+  async function initChat() {
+    const res = await fetch('/api/conversation/start', { method: 'POST' });
+    const data = await res.json();
+    sessionId = data.sessionId;
+    
+    setTimeout(() => {
+      addMessage('ai', "Hi! I'm Zara from TechSell NG. I can help you find the right laptop or desktop, or plan a full office setup — and get you a quote right here.\n\nWhat are you looking for today?");
+    }, 400);
+  }
+
+  function addMessage(role, text) {
+    const container = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = `msg ${role}`;
+    div.innerHTML = `<div class="bubble">${text.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}</div>`;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text || isTyping) return;
+
+    input.value = '';
+    isTyping = true;
+    addMessage('user', text);
+    document.querySelector('.send-btn').disabled = true;
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId, message: text })
+      });
+
+      const data = await res.json();
+      addMessage('ai', data.reply);
+    } catch (err) {
+      addMessage('ai', "Sorry, I'm having trouble right now. Please try again.");
+    }
+
+    isTyping = false;
+    document.querySelector('.send-btn').disabled = false;
+    input.focus();
+  }
+
+  function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  function focusChat() {
+    document.getElementById('chatInput').focus();
+  }
+
+  window.addEventListener('load', initChat);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "conversations": [
+    {
+      "id": 1783201192490,
+      "sessionId": "session_1783201122346_fuk0jkhsp",
+      "messages": [
+        {
+          "role": "user",
+          "content": "hello i need 2 laptops for my online perfume business, my budget is 300k and i need it by next week thursday"
+        },
+        {
+          "role": "assistant",
+          "content": "Hey! Great to hear from you 👋 \n\nSo you need 2 laptops for your perfume business by next Thursday — that's tight but doable. Just to point you in the right direction: with ₦300k total for 2 units, we're looking at around ₦150k per laptop, which puts us in the budget-friendly range (Dell Inspiron, HP 250, Lenovo IdeaPad).\n\nQuick question — what will you mainly be using them for? Like, inventory management, social media content, customer communications, or a mix of everything?"
+        },
+        {
+          "role": "user",
+          "content": "customer communication"
+        },
+        {
+          "role": "assistant",
+          "content": "Perfect! For customer communication — emails, messaging, browsing — budget laptops are absolutely solid for that. No need to overspend 💪\n\nJust one more thing: do you have any preference between **laptop or desktop**, or are you flexible? Laptops give you mobility (good for working from different spots), but desktops are often better value for money if you're stationary."
+        },
+        {
+          "role": "user",
+          "content": "laptop i am flexible working from different spots"
+        },
+        {
+          "role": "assistant",
+          "content": "Excellent! Laptops it is then. Last question — do you have a specific delivery address in Lagos where we'd bring them by next Thursday, or are you still figuring that out?\n\nOnce I confirm, I can put together a solid quote for you."
+        },
+        {
+          "role": "user",
+          "content": "empire homes estate"
+        },
+        {
+          "role": "assistant",
+          "content": "Got it, Empire Homes — we can definitely deliver there by next Thursday. No worries!\n\nHere's what I'd recommend for you: **2x Dell Inspiron 15 or HP 250 G9** — both solid for business comms, reliable, and fit your budget perfectly.\n\n**Quote:** ₦140k–₦160k per unit × 2 = **₦280k–₦320k total** (includes delivery to Empire Homes + setup + 3-month warranty).\n\nBefore I send you the formal quote, can I get your **full name, email, and best WhatsApp/phone number** for follow-up?"
+        },
+        {
+          "role": "user",
+          "content": "name - obumneme , email - eziobum@yahoo - number - 09022057970"
+        },
+        {
+          "role": "assistant",
+          "content": "Perfect, Obumneme! Got your details — email eziobum@yahoo.com and 09022057970 ✅\n\nI'll prep your formal quote for 2x laptops (₦280k–₦320k delivered and set up by next Thursday to Empire Homes).\n\n**Next step:** One of our team will reach out to you **within 2 hours** via WhatsApp or call to confirm exact model availability, finalize the quote, and lock in your Thursday delivery.\n\nAnything else I should note for the team? 😊"
+        }
+      ],
+      "customerName": "obumneme",
+      "customerEmail": "eziobum@yahoo.com",
+      "customerPhone": "09022057970",
+      "customerAddress": "empire homes estate",
+      "productInterest": "2 laptops",
+      "budget": "300k",
+      "status": "open",
+      "createdAt": "2026-07-04T21:39:52.490Z",
+      "updatedAt": "2026-07-04T21:41:28.568Z"
+    },
+    {
+      "id": 1783203270693,
+      "sessionId": "session_1783203248199_lnzi0992y",
+      "messages": [
+        {
+          "role": "user",
+          "content": "hello"
+        },
+        {
+          "role": "assistant",
+          "content": "Hey there! 👋 Welcome to TechSell NG. I'm Zara — happy to help you find the right tech today.\n\nAre you looking for a laptop, desktop, or maybe a full office setup?"
+        },
+        {
+          "role": "user",
+          "content": "full office"
+        },
+        {
+          "role": "assistant",
+          "content": "Great! That's exciting. Let me understand your setup better so I can give you the right recommendation.\n\nHow many workstations are you looking to set up — is it 3, 5, 10, or more?"
+        }
+      ],
+      "customerName": null,
+      "customerEmail": null,
+      "customerPhone": null,
+      "customerAddress": null,
+      "productInterest": null,
+      "budget": null,
+      "status": "open",
+      "createdAt": "2026-07-04T22:14:30.693Z",
+      "updatedAt": "2026-07-04T22:14:45.204Z"
+    }
+  ],
+  "sales": []
+}

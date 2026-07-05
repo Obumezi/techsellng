@@ -1,0 +1,5 @@
+.env
+node_modules/
+techsell.db
+.DS_Store
+*.log
